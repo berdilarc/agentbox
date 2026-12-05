@@ -1,13 +1,19 @@
-# Image for agentbox: Debian with mise and Claude Code installed for a
-# non-root user. General tools and toolchains come from mise (see
-# docs/decisions/0002 and 0004), installed in agentbox admin mode.
+# Image for agentbox: Debian with a C toolchain, mise, and Claude Code
+# installed for a non-root user. General tools and toolchains come from mise
+# (see docs/decisions/0002 and 0004), installed in agentbox admin mode.
 # Build: podman build -t agentbox . && podman save localhost/agentbox:latest | msb load
 
 FROM debian:trixie-slim
 
+# System packages that mise can't provide (see docs/decisions/0006):
+# - build-essential: a C toolchain for Rust's linker, native npm addons,
+#   cgo, Python packages without wheels, and toolchains mise builds from
+#   source.
+# - libatomic1: Node.js's prebuilt Linux binaries link against it.
 RUN apt-get update \
   && apt-get install -y --no-install-recommends \
-  ca-certificates curl less procps git tzdata xz-utils \
+  build-essential ca-certificates curl less libatomic1 procps git tzdata \
+  xz-utils \
   && rm -rf /var/lib/apt/lists/*
 
 # UID/GID 1000 to match the usual host user, so files written to mounted

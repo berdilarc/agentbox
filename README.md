@@ -16,7 +16,7 @@ podman build -t agentbox .
 podman save localhost/agentbox:latest | msb load
 ```
 
-The image has no general tools or language toolchains; they come from [mise](https://mise.jdx.dev). Install the general tools once in [admin mode](#admin-mode):
+The image has a C toolchain but no general tools or language toolchains; they come from [mise](https://mise.jdx.dev). Install the general tools once in [admin mode](#admin-mode):
 
 ```sh
 /path/to/agentbox --admin
